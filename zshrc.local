@@ -57,8 +57,15 @@ setopt no_extendedglob
 
 export PATH=~/.bin:$PATH
 
-alias ll='eza -lar --sort newest'
-alias l='eza -lr --sort newest'
+# Use eza instead of ls when available
+if command -v eza > /dev/null; then
+  alias ls='eza'
+  alias la='eza -a'
+  alias lla='eza -la'
+  alias lt='eza --tree'
+  alias ll='eza -lar --sort newest'
+  alias l='eza -lr --sort newest'
+fi
 
 # Increase History size
 export HISTFILESIZE=1000000000
