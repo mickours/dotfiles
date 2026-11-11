@@ -70,6 +70,9 @@ fi
 # Increase History size
 export HISTFILESIZE=1000000000
 export HISTSIZE=1000000000
+# Number of entries kept in $HISTFILE: without this, the system default (2000
+# on NixOS) makes zsh truncate the history file when saving
+export SAVEHIST=1000000000
 
 PATH=$PATH:$HOME/.local/bin
 
