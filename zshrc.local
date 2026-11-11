@@ -72,6 +72,7 @@ if [[ ! -e /etc/NIXOS ]]; then
   source ~/.local/powerlevel10k/powerlevel10k.zsh-theme
   [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-  # Load Nix
-  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+  # Load Nix (if installed)
+  [[ ! -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]] || \
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
